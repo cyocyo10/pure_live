@@ -210,6 +210,14 @@ abstract class BasePageScrollAndStateBone<T> extends BaseController {
     }
   }
 
+  /// Persist a desktop list's explicitly selected page size.
+  void persistUserPageSize(int? size) {
+    if (size == null || !usesDesktopPagination || !Get.isRegistered<SettingsService>()) return;
+    final page = SettingsService.to.page;
+    if (!page.pageSizeOptions.contains(size)) return;
+    page.defaultPageSize.v = size;
+  }
+
   Future<void> loadData();
 
   /// Default retry retains the legacy refresh behavior. Native-cursor pagers
