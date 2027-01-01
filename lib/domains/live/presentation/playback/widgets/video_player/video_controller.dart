@@ -91,7 +91,8 @@ class DanmakuManager {
     videoController.danmakuFps.value = dm.danmakuFps.v;
     videoController.roomDanmakuFontFamily.value = dm.danmakuFontFamilyName.v;
 
-    workers.add(ever<bool>(videoController.hideDanmaku, (data) => dm.hideDanmaku.v = data));
+    // The room's overlay visibility is local. Writing it into the global
+    // setting also disconnects the chat list and hides the room's toggle.
 
     final List<Rx> visualProperties = [
       videoController.danmakuArea,
